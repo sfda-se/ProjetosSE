@@ -1,51 +1,66 @@
-# Mapa de Projetos e Políticas do MDA em Sergipe
+# Projetos e Políticas do MDA em Sergipe
 
-Mapa interativo dos projetos financiados pelo Ministério do Desenvolvimento Agrário e Agricultura Familiar (MDA) em Sergipe, elaborado pela Superintendência Federal de Desenvolvimento Agrário de Sergipe (SFDA-SE).
+Mapa interativo dos 75 municípios de Sergipe, com os projetos do MDA e as séries das políticas da agricultura familiar e da reforma agrária. Site estático (HTML, CSS e JavaScript), sem servidor e sem dependências externas: Leaflet e fontes estão na própria pasta.
 
-Ao clicar em um município, abre-se uma caixa de diálogo com os projetos do MDA naquela localidade: edital, proponente, instrumento, objeto, público-alvo, beneficiários e informações específicas do município, como documentos emitidos nos mutirões e cestas de alimentos distribuídas. Cada projeto mostra estágio (por exemplo, "Em seleção"), órgão responsável, vigência e valores. O botão **programas sem município** no cabeçalho lista os programas ainda sem localização definida. Em cada município há também a aba **Políticas públicas**, com o histórico do Proinf (2009 a 2020) e séries anuais de Garantia-Safra, Pronaf, PAA, Fomento Rural, Proagro, Crédito Fundiário (PNCF) e assentamentos da reforma agrária. O campo de busca na lateral localiza qualquer um dos 75 municípios pelo nome.
+Endereço depois de publicado: https://sfda-se.github.io/ProjetosSE/
+
+## O que o mapa faz
+
+- Clique em um município para ver duas abas: Projetos do MDA e Políticas públicas (Proinf, Garantia-Safra, Pronaf, PAA, Fomento Rural, Proagro, Crédito Fundiário, assentamentos do Incra). Cada política mostra a participação no total do estado e a posição do município.
+- Filtros por ano do projeto e território. Alertas de vigência vencida ou que vence em até 90 dias.
+- Lista de projetos pesquisável e ordenável; "Ver no mapa" destaca os municípios de cada projeto.
+- Perímetros dos assentamentos do Incra (SIGEF) desenhados em verde. Clique em um perímetro para ver a ficha, e na aba Políticas públicas use "Ver no mapa". A camada liga e desliga na legenda.
+- Painel dos Territórios da Cidadania, com comparação entre eles.
+- CAF: cada município mostra os CAFs de pessoa física e jurídica, localização, caracterização, atividade, sexo e jovens, e a lista de associações e cooperativas com CAF. Para atualizar, rode `python3 scripts/extrair_caf.py Relatorio_Mensal.xlsx` (gera `fonte/caf-sergipe.json`, só com Sergipe) e depois `python3 scripts/atualizar_dados.py`.
+- Transparência: cada bloco mostra fonte, período, data de atualização, explicação do programa e limites dos dados. A ficha do município começa com um resumo em frases simples. Há glossário de siglas e aviso de que o site é informativo e não presta atendimento (pedidos de informação pelo Fala.BR).
+- Acessibilidade: link de salto para a busca, foco visível, navegação por teclado nas fichas, tamanho de letra ajustável, alto contraste e respeito à preferência por menos movimento.
+- QR code da ficha de cada município (botão na ficha, também impresso no PDF), gerado com a biblioteca qrcode-generator (licença MIT, em `lib/qrcode.js`).
+- Ficha do município em PDF (botão Imprimir).
+- Link direto: `?m=Maruim` abre o município, `?p=P12` destaca um projeto. Os parâmetros se combinam (`?m=Maruim&p=P12`). O botão "Copiar link" do município já monta o endereço.
+- Funciona em celular.
+
+## Como atualizar os dados
+
+Os dados vêm de três planilhas na pasta `fonte/` e de dois arquivos de apoio.
+
+1. Substitua as planilhas em `fonte/` mantendo o nome do arquivo:
+   - `programas-mda-sergipe.xlsx` (projetos, processos, vigência, Proinf, PAA e Fomento);
+   - `politicas-municipais.xlsx` (séries anuais por município);
+   - `pncf-assentamentos.xlsx` (comunidades do crédito fundiário);
+   - `assentamentos-portarias.json` (projetos de assentamento criados por portaria do Incra e ainda fora da relação, com o texto do ato; o script os soma à lista e aos totais do município);
+   - `territorios-quilombolas.json` (territórios de comunidades quilombolas reconhecidos por portaria do Incra; cada território aparece na ficha de todos os municípios em que está);
+   - `assentamentos-sigef-se.geojson` (perímetros dos assentamentos no SIGEF/Incra, gerado pelo script em R da SFDA-SE; o script de atualização cruza cada perímetro com a relação do Incra pelo código do projeto).
+2. Projeto novo ou mudança de municípios: edite `fonte/projetos.json` (municípios, temas e localização aproximada). Coordenadas dos marcadores: `fonte/centroides.json`.
+3. Rode, na raiz do repositório:
+
+```
+pip install openpyxl
+python3 scripts/atualizar_dados.py
+```
+
+O script confere os totais com as planilhas, valida os nomes dos municípios contra a malha do IBGE e **não grava nada se encontrar erro**. Ele regrava `data/projetos.js`, `data/politicas.js`, `data/assentamentos-geojson.js`, `data/meta.js` e `data/projetos-por-municipio.json`.
+
+4. Envie os arquivos alterados ao GitHub. O site atualiza em alguns minutos.
 
 ## Estrutura
 
 ```
-index.html                         página principal
-css/style.css                      estilos
-js/app.js                          lógica do mapa (Leaflet), busca e caixa de diálogo
-data/municipios-geojson.js         malha municipal de Sergipe (IBGE 2025, simplificada)
-data/projetos.js                   projetos por município e centroides (usado pelo mapa)
-data/politicas.js                  séries municipais das políticas públicas (usado pelo mapa)
-data/politicas-municipais.xlsx     planilha de origem das políticas públicas
-data/programas-mda-sergipe.xlsx    planilha de origem dos programas, do Proinf e dos territórios (dez/2026)
-data/projetos-por-municipio.json   os mesmos projetos em JSON legível
-.github/workflows/pages.yml        publicação automática no GitHub Pages
+index.html          página principal
+css/                estilos (paleta do Governo Federal) e fontes locais
+js/app.js           lógica do mapa
+data/               dados gerados pelo script (não editar à mão)
+fonte/              planilhas de origem e arquivos de curadoria
+scripts/            atualizar_dados.py
+lib/leaflet/        biblioteca do mapa
+fonts/              Space Grotesk e IBM Plex Sans (licença OFL)
+og-image.png        imagem de pré-visualização ao compartilhar o link
+favicon.svg         ícone da aba
 ```
 
-## Executar localmente
+## Domínio institucional
 
-Não há dependências para instalar. Abra o `index.html` no navegador ou, se preferir, use um servidor local:
+O GitHub Pages aceita domínio próprio (por exemplo, um subdomínio de gov.br). Em Settings > Pages > Custom domain, informe o endereço e peça ao responsável pelo DNS um registro CNAME apontando para `sfda-se.github.io`. Se o endereço mudar, atualize a URL de `og:image` no `index.html`.
 
-```
-python3 -m http.server 8000
-```
+## Fontes
 
-Depois acesse http://localhost:8000.
-
-## Publicar no GitHub Pages
-
-1. Crie um repositório no GitHub e envie estes arquivos para a branch `main`.
-2. Em **Settings > Pages**, em **Build and deployment**, escolha **Source: GitHub Actions**.
-3. A cada `push` na `main`, o workflow publica o site em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
-
-## Atualizar os dados
-
-Os dados exibidos no mapa estão em `data/projetos.js`, na estrutura `municipios > NOME DO MUNICÍPIO > lista de projetos`. Os nomes dos municípios devem ser idênticos aos da malha (campo `NM_MUN`), por exemplo "Graccho Cardoso" e "Itaporanga d'Ajuda". Cada projeto aceita os campos `nome`, `edital`, `processo`, `instrumento`, `proponente`, `objeto`, `publico_alvo`, `resultados`, `beneficiarios_se`, `equipamentos`, `beneficiarios_nome`, `valor` e `nota_local` (texto destacado como "Neste município"). A lista `centroids` guarda latitude e longitude do marcador de cada município.
-
-### Políticas públicas
-
-`data/politicas.js` guarda, por município, as séries de cada política. Ele foi gerado a partir de `data/politicas-municipais.xlsx` (uma aba por política, com a aba "Leia-me" descrevendo fontes e períodos). Para atualizar, gere o arquivo novamente a partir da planilha nova, mantendo os nomes dos municípios idênticos aos da malha.
-
-## Fontes e tecnologias
-
-- Malha municipal: IBGE, Municípios de Sergipe 2025.
-- Projetos, Proinf e territórios: planilha "Programas do MDA em Sergipe" (atualização de dezembro de 2026), da SFDA-SE.
-- Políticas públicas: Portal da Transparência (CGU), Banco Central (SICOR e Proagro), MDS (VIS DATA 3) e Incra, conforme a aba "Leia-me" da planilha `data/politicas-municipais.xlsx`.
-- Mapa: [Leaflet](https://leafletjs.com/).
+Planilhas da SFDA-SE (programas e processos do SEI), Ministério do Desenvolvimento Agrário, Banco Central (SICOR), Incra (relação de projetos e SIGEF) e malha municipal do IBGE 2025. Detalhes e cuidados de leitura estão em "Fontes e notas", dentro do mapa.

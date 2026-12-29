@@ -1,0 +1,330 @@
+{
+  "_leia_me": "Territórios de comunidades remanescentes de quilombos reconhecidos e declarados por portaria do Incra. O script atualizar_dados.py mostra cada território na ficha de todos os municípios em que ele está localizado. A área é a total do território; a portaria não divide a área por município.",
+  "territorios": [
+    {
+      "nome": "Comunidade Quilombola Serra da Guia",
+      "municipios": [
+        "Poço Redondo"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 13/04/2018",
+      "data": "13/04/2018",
+      "processo": "",
+      "ato_texto": "Art. 1° Reconhecer 200 famílias da Comunidade Quilombola Serra da Guia, código SIPRA SE0217001, localizada no município Poço Redondo, Estado de Sergipe, pertencente ao Território Quilombola Serra da Guia.",
+      "familias": 200,
+      "sipra": "SE0217001",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217001. DOU de 13/04/2018, página 2. O número da portaria não consta na planilha de origem."
+    },
+    {
+      "nome": "Comunidade Quilombola Lagoa dos Campinhos",
+      "municipios": [
+        "Amparo do São Francisco"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 30/05/2018",
+      "data": "30/05/2018",
+      "processo": "",
+      "ato_texto": "Art.1° Reconhecer 130 famílias da Comunidade Quilombola Lagoa dos Campinhos, código SIPRA SE0217002, localizada no município de Amparo do São Francisco, Estado de Sergipe, pertencente ao Território Quilombola Lagoa dos Campinhos.",
+      "familias": 130,
+      "sipra": "SE0217002",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217002. DOU de 30/05/2018, página 3. O número da portaria não consta na planilha de origem."
+    },
+    {
+      "nome": "Comunidade Quilombola Pontal da Barra",
+      "municipios": [
+        "Barra dos Coqueiros"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 09/07/2018",
+      "data": "09/07/2018",
+      "processo": "",
+      "ato_texto": "Art. 1º Reconhecer 180 famílias da Comunidade Quilombola PONTAL DA BARRA, código SIPRA SE0217003, localizada no município de Barra dos Coqueiros, Estado de Sergipe, pertencente ao Território Quilombola PONTAL DA BARRA.",
+      "familias": 180,
+      "sipra": "SE0217003",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217003. DOU de 09/07/2018, página 5. O número da portaria não consta na planilha de origem."
+    },
+    {
+      "nome": "Comunidade Quilombola Pirangi",
+      "municipios": [
+        "Capela"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 09/07/2018",
+      "data": "09/07/2018",
+      "processo": "",
+      "ato_texto": "Art. 1º Reconhecer 65 famílias da Comunidade Quilombola PIRANGI, código SIPRA SE0217004, localizada no município de Capela, Estado de Sergipe, pertencente ao Território Quilombola PIRANGI.",
+      "familias": 65,
+      "sipra": "SE0217004",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217004. DOU de 09/07/2018, página 5. O número da portaria não consta na planilha de origem."
+    },
+    {
+      "nome": "Território Quilombola Brejão dos Negros I (Brejo Grande)",
+      "municipios": [
+        "Brejo Grande"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 18/10/2018",
+      "data": "18/10/2018",
+      "processo": "",
+      "ato_texto": "Art. 1° Reconhecer 95 famílias do TQ Brejão dos Negros I - Brejo Grande, código SIPRA SE02017005; e 65 famílias do TQ Brejão dos Negros II - Resina, código SIPRA SE0217006, pertencentes ao Território Quilombola Brejão dos Negros, localizado no município de Brejo Grande, Estado de Sergipe.",
+      "familias": 95,
+      "sipra": "SE0217005",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217005. DOU de 18/10/2018, página 4. O número da portaria não consta na planilha de origem. O código foi publicado com um zero a mais no texto da portaria; aqui segue a sequência dos demais códigos."
+    },
+    {
+      "nome": "Território Quilombola Brejão dos Negros II (Resina)",
+      "municipios": [
+        "Brejo Grande"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 18/10/2018",
+      "data": "18/10/2018",
+      "processo": "",
+      "ato_texto": "Art. 1° Reconhecer 95 famílias do TQ Brejão dos Negros I - Brejo Grande, código SIPRA SE02017005; e 65 famílias do TQ Brejão dos Negros II - Resina, código SIPRA SE0217006, pertencentes ao Território Quilombola Brejão dos Negros, localizado no município de Brejo Grande, Estado de Sergipe.",
+      "familias": 65,
+      "sipra": "SE0217006",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217006. DOU de 18/10/2018, página 4. O número da portaria não consta na planilha de origem."
+    },
+    {
+      "nome": "Território Quilombola Brejão dos Negros III (Santa Cruz)",
+      "municipios": [
+        "Brejo Grande"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 04/12/2018",
+      "data": "04/12/2018",
+      "processo": "",
+      "ato_texto": "Art. 1º Reconhecer 250 famílias do TQ Brejão dos Negros III - Santa Cruz, código SIPRA SE02017007; e 80 famílias do TQ Brejão dos Negros IV - Carapitanga, código SIPRA SE0217008, pertencentes ao Território Quilombola Brejão dos Negros, localizado no município de Brejo Grande, Estado de Sergipe.",
+      "familias": 250,
+      "sipra": "SE0217007",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217007. DOU de 04/12/2018, página 2. O número da portaria não consta na planilha de origem. O código foi publicado com um zero a mais no texto da portaria; aqui segue a sequência dos demais códigos."
+    },
+    {
+      "nome": "Território Quilombola Brejão dos Negros IV (Carapitanga)",
+      "municipios": [
+        "Brejo Grande"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 04/12/2018",
+      "data": "04/12/2018",
+      "processo": "",
+      "ato_texto": "Art. 1º Reconhecer 250 famílias do TQ Brejão dos Negros III - Santa Cruz, código SIPRA SE02017007; e 80 famílias do TQ Brejão dos Negros IV - Carapitanga, código SIPRA SE0217008, pertencentes ao Território Quilombola Brejão dos Negros, localizado no município de Brejo Grande, Estado de Sergipe.",
+      "familias": 80,
+      "sipra": "SE0217008",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217008. DOU de 04/12/2018, página 2. O número da portaria não consta na planilha de origem."
+    },
+    {
+      "nome": "Comunidade Quilombola Caraíbas",
+      "municipios": [
+        "Canhoba"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 27/09/2018",
+      "data": "27/09/2018",
+      "processo": "",
+      "ato_texto": "Art. 1º Reconhecer 160 famílias da Comunidade Quilombola Caraíbas, código SIPRA SE0217009, localizada no município de Canhoba, Estado de Sergipe, pertencente ao Território Quilombola Caraíbas.",
+      "familias": 160,
+      "sipra": "SE0217009",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217009. DOU de 27/09/2018, página 4. O número da portaria não consta na planilha de origem."
+    },
+    {
+      "nome": "Comunidade Quilombola Povoado Forras",
+      "municipios": [
+        "Riachão do Dantas"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 13/11/2018",
+      "data": "13/11/2018",
+      "processo": "",
+      "ato_texto": "Art. 1º Reconhecer 150 famílias da Comunidade Quilombola POVOADO FORRAS, código SIPRA SE0217010, localizada no município de Riachão do Dantas, Estado de Sergipe, pertencente ao Território Quilombola POVOADO FORRAS.",
+      "familias": 150,
+      "sipra": "SE0217010",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217010. DOU de 13/11/2018, página 7. O número da portaria não consta na planilha de origem."
+    },
+    {
+      "nome": "Comunidade Quilombola Mocambo",
+      "municipios": [
+        "Aquidabã"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 13/11/2018",
+      "data": "13/11/2018",
+      "processo": "",
+      "ato_texto": "Art. 1º Reconhecer 160 famílias da Comunidade Quilombola MOCAMBO, código SIPRA SE0217011, localizada no município de Aquidabã, Estado de Sergipe, pertencente ao Território Quilombola MOCAMBO.",
+      "familias": 160,
+      "sipra": "SE0217011",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217011. DOU de 13/11/2018, página 7. O número da portaria não consta na planilha de origem."
+    },
+    {
+      "nome": "Comunidade Quilombola Desterro",
+      "municipios": [
+        "Indiaroba"
+      ],
+      "situacao": "Terras reconhecidas e declaradas; famílias reconhecidas para acesso ao PNRA",
+      "ha": 124.8531,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 13/11/2018",
+      "data": "13/11/2018",
+      "processo": "",
+      "ato_texto": "Art. 1º Reconhecer 45 famílias da Comunidade Quilombola Desterro, código SIPRA SE0217012, localizada no município de Indiaroba, Estado de Sergipe, pertencente ao TQ Desterro.",
+      "familias": 45,
+      "sipra": "SE0217012",
+      "ato_terras": "Portaria Incra nº 465, de 9 de agosto de 2017 (DOU de 10/08/2017)",
+      "ato_terras_texto": "Reconhecer e declarar como terras da Comunidade Remanescente de Quilombo Desterro, a área de 124,8531 ha (cento e vinte e quatro hectares, oitenta e cinco ares e trinta e um centiares), situada no Município de Indiaroba, no Estado Sergipe.",
+      "obs": "Código SIPRA SE0217012. DOU de 13/11/2018, página 7. O número da portaria não consta na planilha de origem. As terras foram declaradas em 2017 pela Portaria Incra nº 465, de 9 de agosto de 2017."
+    },
+    {
+      "nome": "Comunidade Quilombola Lagoa do Junco",
+      "municipios": [
+        "Poço Verde"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 28/12/2018",
+      "data": "28/12/2018",
+      "processo": "",
+      "ato_texto": "Art. 1º Reconhecer 160 famílias da Comunidade Quilombola LAGOA DO JUNCO, código SIPRA SE0217013, localizada no município de Poço Verde, Estado de Sergipe, pertencente ao Território Quilombola Lagoa do Junco.",
+      "familias": 160,
+      "sipra": "SE0217013",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217013. DOU de 28/12/2018, página 36. O número da portaria não consta na planilha de origem."
+    },
+    {
+      "nome": "Comunidade Quilombola Terra Dura Coqueiral",
+      "municipios": [
+        "Capela"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 22/11/2018",
+      "data": "22/11/2018",
+      "processo": "",
+      "ato_texto": "resolve: Art. 1º Reconhecer 175 famílias do Território Quilombola TQ Terra Dura Coqueiral, código SIPRA SE02017014, localizado no município de Capela, Estado de Sergipe.",
+      "familias": 175,
+      "sipra": "SE0217014",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217014. DOU de 22/11/2018, página 6. O número da portaria não consta na planilha de origem. O código foi publicado com um zero a mais no texto da portaria; aqui segue a sequência dos demais códigos."
+    },
+    {
+      "nome": "Comunidade Quilombola Porto da Areia",
+      "municipios": [
+        "Estância"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 22/11/2018",
+      "data": "22/11/2018",
+      "processo": "",
+      "ato_texto": "Art. 1º Reconhecer 250 famílias da Comunidade Quilombola Porto da Areia, código SIPRA SE0217015, localizada no município de Estância, Estado de Sergipe, pertencente ao Território Quilombola Porto Da Areia.",
+      "familias": 250,
+      "sipra": "SE0217015",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217015. DOU de 22/11/2018, página 6. O número da portaria não consta na planilha de origem."
+    },
+    {
+      "nome": "Comunidade Quilombola Patioba",
+      "municipios": [
+        "Japaratuba"
+      ],
+      "situacao": "Famílias reconhecidas para acesso ao PNRA",
+      "ha": null,
+      "ato": "Portaria do Incra (Superintendência Regional em Sergipe), DOU de 03/12/2018",
+      "data": "03/12/2018",
+      "processo": "",
+      "ato_texto": "Art. 1º Reconhecer 200 famílias do Território Quilombola TQ Patioba, código SIPRA SE0217016, pertencentes ao Território Quilombola Patioba, localizado no município de Japaratuba, Estado de Sergipe.",
+      "familias": 200,
+      "sipra": "SE0217016",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Código SIPRA SE0217016. DOU de 03/12/2018, página 12. O número da portaria não consta na planilha de origem."
+    },
+    {
+      "nome": "Comunidade Quilombola Forte",
+      "municipios": [
+        "Cumbe"
+      ],
+      "situacao": "Terras reconhecidas e declaradas; famílias reconhecidas para acesso ao PNRA",
+      "ha": 1460.0123,
+      "ato": "Portaria Incra nº 1.843, de 27 de agosto de 2019 (DOU de 25/09/2019)",
+      "data": "25/09/2019",
+      "processo": "",
+      "ato_texto": "Reconhece 140 famílias da Comunidade Quilombola Forte (código SIPRA SE0217017), no município de Cumbe/SE, pertencente ao Território do Quilombo Forte, para fins de acesso às políticas do Programa Nacional de Reforma Agrária (PNRA).",
+      "familias": 140,
+      "sipra": "SE0217017",
+      "ato_terras": "Portaria Incra nº 466, de 9 de agosto de 2017 (DOU de 10/08/2017)",
+      "ato_terras_texto": "Reconhecer e declarar como terras da Comunidade Remanescente de Quilombo Forte, a área de 1.460,0123 ha (mil quatrocentos e sessenta hectares, um are e vinte e três centiares), situada no Município de Cumbe, no Estado Sergipe.",
+      "obs": "Código SIPRA SE0217017. DOU de 25/09/2019, página 3.  As terras foram declaradas em 2017 pela Portaria Incra nº 466, de 9 de agosto de 2017."
+    },
+    {
+      "nome": "Comunidade Remanescente de Quilombo Catuabo",
+      "municipios": [
+        "Frei Paulo"
+      ],
+      "situacao": "Terras reconhecidas e declaradas",
+      "ha": 886.7775,
+      "ato": "Portaria Incra nº 467, de 9 de agosto de 2017",
+      "data": "10/08/2017",
+      "processo": "",
+      "ato_texto": "Reconhecer e declarar como terras da Comunidade Remanescente de Quilombo Catuabo, a área de 886,7775 ha (oitocentos e oitenta e seis hectares, setenta e sete ares e setenta e cinco centiares), situada no Município Frei Paulo, no Estado Sergipe.",
+      "familias": null,
+      "sipra": "",
+      "ato_terras": "",
+      "ato_terras_texto": "",
+      "obs": "Publicada no DOU de 10/08/2017. Não há na planilha portaria de reconhecimento de famílias para esta comunidade."
+    },
+    {
+      "nome": "Comunidade Remanescente de Quilombo Alagamar",
+      "municipios": [
+        "Pirambu",
+        "Japoatã",
+        "Pacatuba"
+      ],
+      "situacao": "Terras reconhecidas e declaradas",
+      "ha": 2853.2061,
+      "ato": "Portaria Incra nº 2.404, de 22 de dezembro de 2026",
+      "data": "22/12/2026",
+      "processo": "54370.001342/2011-29",
+      "ato_texto": "Art. 1º Reconhecer e declarar como terras da Comunidade Remanescente de Quilombo Alagamar, a área de 2.853, 2061 ha (dois mil oitocentos e cinquenta e três hectares, vinte ares e sessenta e um centiares), localizada nos municípios de Pirambu, Japoatã e Pacatuba, Estado de Sergipe.",
+      "obs": "O RTID (Relatório Técnico de Identificação e Delimitação) foi publicado no DOU e no DOE/Sergipe em 8 e 9 de abril de 2021. A planta e o memorial descritivo estão no processo administrativo e no acervo fundiário do Incra (acervofundiario.incra.gov.br). A portaria entra em vigor 7 dias após a publicação. A área segue o valor por extenso da portaria, 2.853,2061 ha; o numeral do Art. 1º foi publicado como \"2.853, 2061 ha\".",
+      "familias": null,
+      "sipra": "",
+      "ato_terras": "",
+      "ato_terras_texto": ""
+    }
+  ]
+}

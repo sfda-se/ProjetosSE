@@ -4,59 +4,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mapa de Projetos e Políticas do MDA em Sergipe</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<meta name="description" content="Mapa interativo dos projetos e das políticas da agricultura familiar e da reforma agrária do MDA nos 75 municípios de Sergipe. Superintendência Federal de Desenvolvimento Agrário de Sergipe (SFDA-SE).">
+<meta name="theme-color" content="#183EFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projetos e Políticas do MDA em Sergipe">
+<meta property="og:description" content="Clique em um município e veja os projetos do MDA, o Proinf, o PAA, o Garantia-Safra, o Pronaf, os assentamentos e mais.">
+<meta property="og:image" content="https://sfda-se.github.io/ProjetosSE/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip-link" href="#searchInput">Ir para a busca de município</a>
 <header>
   <div class="brand">
-    <button class="mobile-toggle" id="toggleAside">Buscar</button>
+    <button class="mobile-toggle" id="toggleAside" aria-label="Abrir busca">Buscar</button>
     <div>
       <h1>Projetos e Políticas do MDA em Sergipe</h1>
       <div class="sub">Superintendência Federal de Desenvolvimento Agrário de Sergipe (SFDA-SE)</div>
     </div>
-  </div>
-  <div class="stats">
-    <div><b id="statMunis">–</b> municípios com projetos</div>
-    <div><b id="statProjs">–</b> projetos mapeados</div>
-    <button class="stat-btn" id="semMunBtn"><b id="statSem">–</b> programas sem município</button>
   </div>
 </header>
 
 <div class="layout">
   <aside id="aside">
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Buscar município...">
+      <input type="text" id="searchInput" placeholder="Buscar município..." aria-label="Buscar município" autocomplete="off">
       <div id="searchResults" class="search-results"></div>
     </div>
   </aside>
 
-  <div id="map">
-    <div class="legend-box">
-      <div class="legend-title">Legenda</div>
-      <div class="row"><span class="sw" style="background:#D9A441;"></span> Município com projeto(s) MDA</div>
-      <div class="row"><span class="sw" style="background:#DCE3D5;"></span> Sem projeto do MDA na planilha</div>
-      <div class="row"><span class="sw" style="background:#1F3A2E; border-radius:50%;"></span> Clique para ver projetos e políticas públicas</div>
+  <div id="map" role="region" aria-label="Mapa de Sergipe colorido por Território da Cidadania. Clique em um município para ver a ficha. Para usar só o teclado, escolha o município na busca.">
+    <div class="toolbar" id="toolbar">
+      <button class="tb" data-panel="filtros" id="btnFiltros">Filtros <span class="count" id="filtroCount" hidden>0</span></button>
+      <button class="tb" data-act="lista">Lista de projetos</button>
+      <button class="tb" data-act="territorios">Territórios</button>
+      <button class="tb" data-act="glossario">Glossário</button>
+      <button class="tb" data-act="sobre">Fontes e notas</button>
+      <button class="tb" data-panel="acess" aria-label="Acessibilidade: tamanho da letra e contraste">Acessibilidade</button>
     </div>
+    <div class="panel" id="panel" hidden></div>
+    <div class="dica" id="dica" role="note"><span class="dica-pc">Clique em um município para ver seus projetos e políticas públicas</span><span class="dica-cel">Toque em um município para ver os dados</span><button id="dicaFechar" aria-label="Fechar dica">✕</button></div>
+    <div class="chips" id="chips" aria-live="polite"></div>
+    <div class="legend-box" id="legend"></div>
   </div>
 </div>
 
+<footer class="bar">
+  <span>Dados atualizados em <b id="dataAtual">–</b></span>
+  <span class="sep">·</span>
+  <button class="link" data-act="sobre">Fontes e notas</button>
+  <span class="sep">·</span>
+  <span>Malha municipal: IBGE 2025</span>
+  <span class="foot-aviso">Site informativo de transparência ativa. Não recebe pedidos nem presta atendimento. Pedidos de informação: <a href="https://falabr.cgu.gov.br/" target="_blank" rel="noopener">Fala.BR</a>.</span>
+</footer>
+
 <div class="overlay" id="overlay">
-  <div class="dialog">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
     <div class="dialog-head">
-      <button class="close-btn" id="closeDialog">✕</button>
+      <button class="close-btn" id="closeDialog" aria-label="Fechar">✕</button>
       <h2 id="dialogTitle">Município</h2>
       <div class="meta" id="dialogMeta"></div>
+      <div class="dialog-actions" id="dialogActions" hidden>
+        <button class="act" id="copyLink">Copiar link</button>
+        <button class="act" id="qrMun" aria-expanded="false">QR code</button>
+        <button class="act" id="printBtn">Imprimir ou salvar em PDF</button>
+      </div>
     </div>
     <div class="dialog-body" id="dialogBody"></div>
   </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<div class="toast" id="toast" hidden></div>
+
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="lib/qrcode.js"></script>
 <script src="data/municipios-geojson.js"></script>
 <script src="data/projetos.js"></script>
 <script src="data/politicas.js"></script>
+<script src="data/assentamentos-geojson.js"></script>
+<script src="data/meta.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
