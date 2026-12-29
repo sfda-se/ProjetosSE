@@ -308,3 +308,12 @@ body.letra-maior .dialog{max-height:calc(86dvh / 1.38)}
   body.letra-grande .dialog{max-height:calc((100dvh - 12px) / 1.18)}
   body.letra-maior .dialog{max-height:calc((100dvh - 12px) / 1.38)}
 }
+
+/* listas completas na barra lateral */
+.listas{padding:4px 16px 18px;display:flex;flex-direction:column;gap:8px}
+.listas h2{margin:6px 0 2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.listas button{text-align:left;background:var(--azul-100);border:1px solid var(--azul-200);border-radius:10px;padding:10px 12px;cursor:pointer;font-family:inherit;color:var(--azul-escuro);display:flex;flex-direction:column;gap:2px}
+.listas button b{font-size:14px}
+.listas button span{font-size:12px;color:var(--ink-soft)}
+.listas button:hover{background:#fff;border-color:var(--azul)}
+body.letra-grande .listas{zoom:1.18}body.letra-maior .listas{zoom:1.38}

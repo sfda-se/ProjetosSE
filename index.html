@@ -36,15 +36,20 @@
       <input type="text" id="searchInput" placeholder="Buscar município..." aria-label="Buscar município" autocomplete="off">
       <div id="searchResults" class="search-results"></div>
     </div>
+    <nav class="listas" aria-label="Listas e informações">
+      <h2>Listas e informações</h2>
+      <button type="button" data-act="lista"><b>Lista de projetos</b><span>Todos os projetos do MDA mapeados</span></button>
+      <button type="button" data-act="listapol" data-v="pnra"><b>Assentamentos do PNRA</b><span>Projetos de assentamento da reforma agrária (Incra)</span></button>
+      <button type="button" data-act="listapol" data-v="paep"><b>Territórios pesqueiros (PAEP)</b><span>Assentamentos agroextrativistas pesqueiros</span></button>
+      <button type="button" data-act="listapol" data-v="pncf"><b>Assentamentos do PNCF</b><span>Comunidades do Crédito Fundiário</span></button>
+      <button type="button" data-act="glossario"><b>Glossário</b><span>Siglas e termos usados no site</span></button>
+      <button type="button" data-act="sobre"><b>Fontes e notas</b><span>De onde vêm os dados e seus limites</span></button>
+    </nav>
   </aside>
 
   <div id="map" role="region" aria-label="Mapa de Sergipe colorido por Território da Cidadania. Clique em um município para ver a ficha. Para usar só o teclado, escolha o município na busca.">
     <div class="toolbar" id="toolbar">
       <button class="tb" data-panel="filtros" id="btnFiltros">Filtros <span class="count" id="filtroCount" hidden>0</span></button>
-      <button class="tb" data-act="lista">Lista de projetos</button>
-      <button class="tb" data-act="territorios">Territórios</button>
-      <button class="tb" data-act="glossario">Glossário</button>
-      <button class="tb" data-act="sobre">Fontes e notas</button>
       <button class="tb" data-panel="acess" aria-label="Acessibilidade: tamanho da letra e contraste">Acessibilidade</button>
     </div>
     <div class="panel" id="panel" hidden></div>

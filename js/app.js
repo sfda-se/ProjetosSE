@@ -684,6 +684,29 @@ const GLOSSARIO = [
   ['Transparência ativa','Divulgação de informações públicas por iniciativa do próprio órgão, sem que alguém precise pedir.'],
   ['UFPA','Unidade Familiar de Produção Agrária: o conjunto da família cadastrada no CAF de pessoa física.']
 ];
+/* listas completas de assentamentos e comunidades, por programa */
+function openListaPol(k){
+  ctx = { tipo:'listapol', k };
+  const mb = n => `<button class="lk" data-act="mun" data-v="${esc(n)}">${esc(n)}</button>`;
+  if (k==='pnra' || k==='paep'){
+    const so = k==='paep';
+    const rows = allNames.flatMap(n=>(D(n).assent.lista||[]).filter(x=>!so||x.tipo==='PAEp').map(x=>Object.assign({mun:n},x))).sort((a,b)=>pt(a.mun,b.mun)||pt(a.nome,b.nome));
+    const cap = rows.reduce((t,x)=>t+(x.cap||0),0), ha = rows.reduce((t,x)=>t+(x.ha||0),0), mm = new Set(rows.map(x=>x.mun)).size;
+    const m = POL.meta['Assentamentos lista']||{};
+    abrirModal(so?'Territórios pesqueiros (PAEP)':'Assentamentos do PNRA (Incra)',`${num(rows.length)} projetos de assentamento em ${mm} municípios`,
+      `<p class="pol-intro">${so?'Projetos de Assentamento Agroextrativista Pesqueiro (PAEP), voltados a comunidades de pescadores, criados pelo Incra em Sergipe. Eles também fazem parte da lista geral do PNRA.':'Projetos de assentamento da reforma agrária (Programa Nacional de Reforma Agrária) registrados pelo Incra em Sergipe.'} Toque no nome do município para abrir a ficha.</p>`
+      + tabela([{h:'Município',f:x=>mb(x.mun),l:1,w:1},{h:'Projeto',f:x=>esc(x.nome),l:1,w:1},{h:'Tipo',f:x=>esc(x.tipo),l:1},{h:'Fase',f:x=>esc(x.fase),l:1},{h:'Criação',f:x=>esc(x.data),l:1},{h:'Famílias',f:x=>num(x.cap)},{h:'Área (ha)',f:x=>dec(x.ha)}],rows)
+      + `<p class="pol-tot">Capacidade total: <b>${num(cap)}</b> famílias em <b>${dec(ha)}</b> ha.</p>`
+      + `<p class="pol-src"><span class="label">Fonte:</span> ${esc(m.fonte||'Incra')}.${m.periodo?` Período: ${esc(m.periodo)}.`:''} Capacidade é o número de famílias que o projeto comporta, não de famílias hoje assentadas.</p>`,{ largo:true });
+  } else if (k==='pncf'){
+    const rows = allNames.flatMap(n=>(D(n).pncf_com||[]).map(x=>Object.assign({mun:n},x))).sort((a,b)=>pt(a.mun,b.mun)||pt(a.nome,b.nome));
+    const mm = new Set(rows.map(x=>x.mun)).size, m = POL.meta['PNCF-comunidades']||{};
+    abrirModal('Assentamentos e comunidades do Crédito Fundiário (PNCF)',`${num(rows.length)} assentamentos e comunidades em ${mm} municípios`,
+      `<p class="pol-intro">Assentamentos e comunidades atendidos pelo Programa Nacional de Crédito Fundiário (PNCF) em Sergipe. Toque no nome do município para abrir a ficha.</p>`
+      + tabela([{h:'Município',f:x=>mb(x.mun),l:1,w:1},{h:'Assentamento ou comunidade',f:x=>esc(x.nome),l:1,w:1},{h:'Cultura ou criação',f:x=>esc(x.cultura||'–'),l:1,w:1}],rows)
+      + `<p class="pol-src"><span class="label">Fonte:</span> ${esc(m.fonte||'MDA')}.${m.periodo?` Período: ${esc(m.periodo)}.`:''}</p>`,{ largo:true });
+  }
+}
 function openGlossario(){
   ctx = { tipo:'glossario' };
   abrirModal('Glossário','Siglas e termos usados neste site',`<dl class="gloss">${GLOSSARIO.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`);
@@ -771,6 +794,7 @@ function acao(a, v, alvo){
     case 'lista': openLista(); break;
     case 'sem': openSem(); break;
     case 'glossario': openGlossario(); break;
+    case 'listapol': openListaPol(v); break;
     case 'sobre': openSobre(); break;
     case 'limpar': limparFiltros(); break;
     case 'semdestaque': limparDestaque(); break;
