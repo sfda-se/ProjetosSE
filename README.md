@@ -7,7 +7,7 @@ Endereço depois de publicado: https://sfda-se.github.io/ProjetosSE/
 ## O que o mapa faz
 
 - Clique em um município para ver duas abas: Projetos do MDA e Políticas públicas (Proinf, Garantia-Safra, Pronaf, PAA, Fomento Rural, Proagro, Crédito Fundiário, assentamentos do Incra). Cada política mostra a participação no total do estado e a posição do município.
-- Filtros por ano do projeto e território. Alertas de vigência vencida ou que vence em até 90 dias.
+- Filtros por ano do projeto e política pública (destaca os municípios com registro na política marcada).
 - Lista de projetos pesquisável e ordenável; "Ver no mapa" destaca os municípios de cada projeto.
 - Perímetros dos assentamentos do Incra (SIGEF) desenhados em verde. Clique em um perímetro para ver a ficha, e na aba Políticas públicas use "Ver no mapa". A camada liga e desliga na legenda.
 - Painel dos Territórios da Cidadania, com comparação entre eles.

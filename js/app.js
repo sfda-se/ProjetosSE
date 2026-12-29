@@ -79,10 +79,25 @@ function anoDe(p){
   const m = /\/(20\d\d)-\d\d/.exec(p.processo||'') || /\/(20\d\d)\b/.exec(p.instrumento||'');
   return m ? m[1] : SEM_ANO;
 }
-const F = { ano:new Set(), territorio:new Set() };
+const F = { ano:new Set(), politica:new Set() };
+/* política pública: o município precisa ter registro em pelo menos uma das políticas marcadas */
+const POLITICAS_FILTRO = [
+  ['CAF','Cadastro da Agricultura Familiar (CAF)', d=>d.caf && d.caf.pf>0],
+  ['Proinf','Infraestrutura nos territórios rurais (Proinf)', d=>(d.proinf||[]).length>0],
+  ['Garantia-Safra','Garantia-Safra', d=>(d.gs||[]).length>0],
+  ['Pronaf','Crédito rural (Pronaf)', d=>(d.pronaf||[]).length>0],
+  ['PAA','Compra de alimentos (PAA)', d=>(d.paa||[]).length>0],
+  ['Fomento Rural','Fomento Rural', d=>(d.fomento||[]).length>0],
+  ['Proagro','Seguro do crédito rural (Proagro)', d=>(d.proagro||[]).length>0],
+  ['Crédito Fundiário','Crédito Fundiário (PNCF)', d=>(d.pncf||[]).length>0 || (d.pncf_com||[]).length>0],
+  ['Assentamentos','Assentamentos da reforma agrária (Incra)', d=>d.assent && d.assent.n>0],
+  ['Quilombolas','Territórios quilombolas', d=>(d.quilombola||[]).length>0]
+];
+const munTemPol = n => { const d = D(n); return POLITICAS_FILTRO.some(([k,,f])=>F.politica.has(k) && f(d)); };
+const munPassaPol = n => !F.politica.size || munTemPol(n);
 function passa(p,mun){
+  if (mun && !munPassaPol(mun)) return false;
   if (F.ano.size && !F.ano.has(anoDe(p))) return false;
-  if (F.territorio.size && mun && !F.territorio.has(terrOf(mun))) return false;
   return true;
 }
 const visiveis = mun => (porMun[mun]||[]).filter(p=>passa(p,mun));
@@ -108,6 +123,8 @@ function styleFeature(f){
   const n = f.properties.NM_MUN;
   let fill, op, stroke, w = 1;
   fill = corTerr(n); op = 0.85; stroke = ACESS.contraste==='alto' ? '#000' : '#5B6BB0'; w = ACESS.contraste==='alto' ? 1.5 : 1;
+  if (F.politica.size && !munPassaPol(n)){ op = 0.18; stroke = '#B8BFD6'; }
+  else if (F.politica.size){ stroke = '#183EFF'; w = 2; op = 0.95; }
   if (destaque){
     if (destaque.set.has(n)){ stroke = '#183EFF'; w = 3; op = 1; }
     else op = op*0.35;
@@ -215,7 +232,11 @@ function atualizarEstatisticas(){
   fc.hidden = !fa; fc.textContent = fa;
   // faixas de aviso
   let h = '';
-  if (fa) h += `<div class="chip"><span><b>${fa}</b> filtro${fa>1?'s':''} ativo${fa>1?'s':''}: ${ids.size} projeto${ids.size!==1?'s':''} em ${mun.length} município${mun.length!==1?'s':''}</span><button data-act="limpar">Limpar</button></div>`;
+  if (F.politica.size){
+    const q = allNames.filter(munPassaPol).length, nomes = POLITICAS_FILTRO.filter(x=>F.politica.has(x[0])).map(x=>x[1]).join(', ');
+    h += `<div class="chip"><span><b>${q}</b> município${q!==1?'s':''} com registro em: ${esc(nomes)}</span><button data-act="limpar">Limpar</button></div>`;
+  }
+  if (F.ano.size) h += `<div class="chip"><span>Filtro por ano: <b>${ids.size}</b> projeto${ids.size!==1?'s':''} em ${mun.length} município${mun.length!==1?'s':''}</span><button data-act="limpar">Limpar</button></div>`;
   if (destaque) h += `<div class="chip azul"><span>Destacando: <b>${esc(destaque.nome)}</b> (${destaque.set.size} município${destaque.set.size!==1?'s':''})</span><button data-act="semdestaque">Remover</button></div>`;
   el('chips').innerHTML = h;
 }
@@ -514,6 +535,16 @@ function openDialog(n, tab){
   const t = terrOf(n);
   const meta = (todos.length ? `${todos.length} projeto${todos.length>1?'s':''} do MDA identificado${todos.length>1?'s':''} neste município` : 'Nenhum projeto do MDA identificado neste município')
     + (t!==FORA ? ` · Território da Cidadania ${t}` : '');
+  if (F.politica.size){
+    const FN = { 'CAF':polCAF,'Proinf':polProinf,'Garantia-Safra':polGS,'Pronaf':polPronaf,'PAA':polPAA,'Fomento Rural':polFomento,'Proagro':polProagro,'Crédito Fundiário':polPNCF,'Assentamentos':polAssent,'Quilombolas':polQuilombola };
+    const sel = POLITICAS_FILTRO.filter(x=>F.politica.has(x[0]));
+    const blocos = POL.dados[n] ? sel.map(x=>FN[x[0]](n)).join('') : '<div class="empty-state">Sem dados de políticas públicas para este município.</div>';
+    const h = `<div class="aviso">Filtro ativo: mostrando só ${esc(sel.map(x=>x[1]).join(', '))}. <button class="lk" data-act="limpar">Limpar filtro</button></div>` + blocos;
+    abrirModal(n, `Política pública filtrada` + (t!==FORA ? ` · Território da Cidadania ${t}` : ''), h, { mun:true });
+    dBody.querySelectorAll('details.pol').forEach(d=>{ d.open = true; });
+    syncUrl();
+    return;
+  }
   const html = resumoMun(n) + qrBloco(n) + `<div class="tabs" role="tablist">
       <button class="tab" data-act="tab" data-v="proj" role="tab">Projetos do MDA (${todos.length})</button>
       <button class="tab" data-act="tab" data-v="pol" role="tab">Políticas públicas</button></div>
@@ -696,7 +727,7 @@ function grupo(titulo, chave, lista){
 }
 function painelFiltros(){
   const o = opcoes();
-  return grupo('Ano do projeto (processo ou instrumento)','ano',o.anos.map(v=>[v,v])) + grupo('Território da Cidadania','territorio',[...TERRS,FORA].map(v=>[v,v]))
+  return grupo('Ano do projeto (processo ou instrumento)','ano',o.anos.map(v=>[v,v])) + grupo('Política pública (municípios com registro)','politica',POLITICAS_FILTRO.map(([k,r,f])=>[k,`${r} (${allNames.filter(n=>f(D(n))).length})`]))
    
     + `<div class="row-btns"><button class="btn sec" data-act="limpar">Limpar filtros</button><button class="btn" data-act="fechapainel">Fechar</button></div>`;
 }

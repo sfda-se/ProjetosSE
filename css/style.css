@@ -288,3 +288,23 @@ body.alto-contraste .dica{background:#000}
 body.letra-grande .dialog{max-height:calc(86vh / 1.18);width:min(calc(700px / 1.18),calc(100% / 1.18))}
 body.letra-maior .dialog{max-height:calc(86vh / 1.38);width:min(calc(700px / 1.38),calc(100% / 1.38))}
 
+
+/* ficha no celular: usa a altura realmente visível (barra do navegador) e fica acima dos controles do mapa */
+#map{isolation:isolate}
+.overlay{z-index:1300}
+.toast{z-index:1400}
+.dialog{max-height:86vh;max-height:86dvh}
+@media (max-width:768px){
+  .overlay{height:100vh;height:100dvh}
+  .dialog,.dialog.largo{max-height:calc(100vh - 56px);max-height:calc(100dvh - 12px)}
+  .dialog-head{padding:12px 14px 10px;flex-shrink:0}
+  .dialog-head h2{font-size:17px;padding-right:44px}
+  .dialog-head .close-btn{top:8px;right:10px;width:36px;height:36px;font-size:17px}
+  .dialog-actions{margin-top:8px}
+}
+body.letra-grande .dialog{max-height:calc(86dvh / 1.18)}
+body.letra-maior .dialog{max-height:calc(86dvh / 1.38)}
+@media (max-width:768px){
+  body.letra-grande .dialog{max-height:calc((100dvh - 12px) / 1.18)}
+  body.letra-maior .dialog{max-height:calc((100dvh - 12px) / 1.38)}
+}
